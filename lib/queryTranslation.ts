@@ -2,7 +2,8 @@ import { generateText } from "./llm";
 import { GENERATION, RETRIEVAL } from "./config";
 
 /**
- * QUERY TRANSLATION — using a small/cheap LLM (Gemini Flash plays the "SLM"
+ * QUERY TRANSLATION — using a small/cheap LLM (the fast tier: Llama 3.1 8B on
+ * Groq, or Gemini Flash when no Groq key is set; it plays the "SLM"
  * role) to reshape the raw user question into better retrieval queries.
  *
  * Three sub-techniques, all in one cheap call:

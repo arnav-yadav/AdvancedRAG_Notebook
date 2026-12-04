@@ -9,3 +9,6 @@ build/
 .vercel
 *.tsbuildinfo
 next-env.d.ts
+
+# Claude Code local state
+.claude/

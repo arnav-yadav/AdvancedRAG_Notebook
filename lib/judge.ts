@@ -2,7 +2,8 @@ import { generateText } from "./llm";
 import type { RetrievedChunk } from "./types";
 
 /**
- * CORRECTIVE RAG (CRAG) via an LLM JUDGE.
+ * CRAG-STYLE RELEVANCE GATE via an LLM JUDGE (a simplification of CRAG: it
+ * filters and refuses; it does not re-retrieve or fall back to web search).
  *
  * Retrieval can return chunks that are top-ranked yet still irrelevant — the
  * vector store always returns *something*. Naively stuffing those into the
@@ -12,9 +13,9 @@ import type { RetrievedChunk } from "./types";
  * Corrective RAG inserts a grading step: a cheap LLM judges each retrieved
  * chunk for actual relevance to the question. We then:
  *   - keep only the chunks judged relevant, and
- *   - if too few survive, signal the caller to take a corrective action
- *     (rewrite the query and re-retrieve, or honestly answer "not in the
- *     document") instead of fabricating.
+ *   - if too few survive, signal the caller to honestly answer "not in the
+ *     document" instead of fabricating. (Rewriting the query and
+ *     re-retrieving would be the next step; it is not implemented.)
  *
  * This is the "LLM judge" concept applied to retrieval quality.
  */

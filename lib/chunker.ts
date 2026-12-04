@@ -9,7 +9,7 @@ import type { Chunk } from "./types";
  * Tries each separator in priority order. For a piece still larger than
  * `chunkSize`, it recurses with the next-finer separator — so splits land on
  * the cleanest available boundary (paragraph → line → sentence → word → char)
- * and never cut a word in half. Adjacent pieces are then merged back up to
+ * and avoid cutting words in half. Adjacent pieces are then merged back up to
  * `chunkSize`, carrying `chunkOverlap` characters across each seam so context
  * is never orphaned between chunks.
  */
@@ -65,7 +65,9 @@ function recursiveSplit(text: string): string[] {
  *
  * Two strategies, chosen by file type:
  *   1. RecursiveCharacterTextSplitter for prose (PDF / TXT) — tries separators
- *      in priority order so chunks land on semantic boundaries, never mid-word.
+ *      in priority order so chunks land on semantic boundaries. (The overlap
+ *      carried across a seam is a raw character slice, so a chunk can begin
+ *      mid-word.)
  *   2. Row-Group chunking for CSV — rows are atomic units of meaning; splitting
  *      by character count would destroy the row↔column relationship.
  */

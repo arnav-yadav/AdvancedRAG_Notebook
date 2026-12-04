@@ -182,6 +182,8 @@ The vector store always returns *something*. Stuffing irrelevant top-ranked chun
 
 This is the LLM-judge concept applied to retrieval quality, and it's what keeps the system honest. → [`lib/judge.ts`](lib/judge.ts)
 
+> **Scope note:** this is a *CRAG-style relevance gate*, a simplification of the CRAG paper (Yan et al., 2024). It filters chunks and refuses; it does not re-retrieve with a rewritten query, fall back to web search, or refine knowledge. If the judge call itself fails, all chunks are kept (fail-open).
+
 **Partial answers, not all-or-nothing.** Grounding shouldn't mean throwing away a good half-answer. The generator ([`lib/generator.ts`](lib/generator.ts)) is instructed to answer **every part of the question the context supports**, cite it, and **explicitly name what's missing** — e.g. for *"compare a rate limiter vs a URL shortener"* against a doc that only covers rate limiters, it answers the rate-limiter half and notes the URL-shortener half isn't present. It emits the honest "couldn't find it" refusal only when *nothing* in the question is supported. This still never hallucinates — it just stops refusing questions it can partly answer.
 
 ## 13. Context window & token bottlenecks
