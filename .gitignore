@@ -12,3 +12,7 @@ next-env.d.ts
 
 # Claude Code local state
 .claude/
+
+# Eval response cache and downloaded PDF
+eval/data/cache.json
+eval/data/attention/attention.pdf

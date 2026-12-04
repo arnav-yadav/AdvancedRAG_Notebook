@@ -2,7 +2,7 @@ import { generateText } from "./llm";
 import { GENERATION, RETRIEVAL } from "./config";
 
 /**
- * QUERY TRANSLATION — using a small/cheap LLM (the fast tier: Llama 3.1 8B on
+ * QUERY TRANSLATION — using a small/cheap LLM (the fast tier: gpt-oss-20b on
  * Groq, or Gemini Flash when no Groq key is set; it plays the "SLM"
  * role) to reshape the raw user question into better retrieval queries.
  *
@@ -77,7 +77,8 @@ User question: "${question}"`;
     ).filter(Boolean);
 
     return { rewritten, subQueries, searchQueries };
-  } catch {
+  } catch (err) {
+    console.warn("[queryTranslation] failed, using the raw question:", String(err).slice(0, 160));
     // If translation fails, degrade gracefully to the raw question.
     return { rewritten: question, subQueries: [], searchQueries: [question] };
   }

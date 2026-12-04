@@ -33,8 +33,10 @@ export const MODELS = {
  */
 export const LLM = {
   groq: {
-    fast: "llama-3.1-8b-instant",
-    quality: "llama-3.3-70b-versatile",
+    // Groq retired the Llama 3.x ids this project started with (they now return 404),
+    // so these are the current open-weight models available on the free tier.
+    fast: "openai/gpt-oss-20b",
+    quality: "openai/gpt-oss-120b",
   },
 } as const;
 

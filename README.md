@@ -200,7 +200,7 @@ The whole advanced pipeline is, in one sense, a **token-efficiency strategy**: o
 
 There's a second, more practical bottleneck. The advanced pipeline fires **~4 LLM calls per question** (translation + HyDE + judge + generation). Gemini Flash's free tier allows only ~10 requests/minute, so a couple of quick questions trip a `429`.
 
-So the **LLM/generation roles run on [Groq](https://groq.com)** when `GROQ_API_KEY` is set — its free tier has far higher RPM limits, and its LPU inference is fast enough that the extra advanced stages stay snappy in the trace. Two tiers are used: `llama-3.1-8b-instant` for the cheap "SLM" roles (query translation, HyDE) and `llama-3.3-70b-versatile` for the quality-sensitive ones (judge, final answer). If no Groq key is present, everything falls back to Gemini Flash automatically.
+So the **LLM/generation roles run on [Groq](https://groq.com)** when `GROQ_API_KEY` is set — its free tier has far higher RPM limits, and its LPU inference is fast enough that the extra advanced stages stay snappy in the trace. Two tiers are used: `openai/gpt-oss-20b` for the cheap "SLM" roles (query translation, HyDE) and `openai/gpt-oss-120b` for the quality-sensitive ones (judge, final answer). (The project started on Llama 3.1 8B / 3.3 70B; Groq has since retired those ids.) If no Groq key is present, everything falls back to Gemini Flash automatically.
 
 **Embeddings always stay on Gemini** — Groq has no embeddings endpoint, and embeddings must use one consistent model across ingestion and query anyway. The provider split lives behind [`lib/llm.ts`](lib/llm.ts), so the four call sites are provider-agnostic.
 
@@ -328,4 +328,19 @@ Honest notes on where this stops, and the obvious improvements — most of which
 
 ---
 
-Built with Next.js 14 (App Router), Groq (Llama 3.1/3.3) for generation, Google `gemini-embedding-001` for embeddings, Qdrant Cloud, and transformers.js for the cross-encoder.
+Built with Next.js 14 (App Router), Groq (gpt-oss-20b / gpt-oss-120b) for generation, Google `gemini-embedding-001` for embeddings, Qdrant Cloud, and transformers.js for the cross-encoder.
+
+## Evaluation (small, and read the caveats)
+
+[`eval/`](eval/) is a re-runnable retrieval eval on one paper ("Attention Is All You Need", 52 chunks): 25 answerable and 10 unanswerable questions, a chunk counts as a hit if it contains the labelled evidence string. Full tables and caveats: [`eval/RESULTS.md`](eval/RESULTS.md).
+
+| Config | Recall@5 | MRR |
+|---|---|---|
+| Dense only | 0.96 | 0.87 |
+| BM25 only | 0.96 | 0.87 |
+| Hybrid (RRF, k=60) | 1.00 | 0.91 |
+| Hybrid + cross-encoder rerank | 0.96 | 0.91 |
+
+- The relevance gate refused **10/10** unanswerable questions, and falsely refused **2/25** answerable ones.
+- **Hybrid beats dense by one question out of 25, which is within noise.** Re-ranking and query translation + HyDE did not improve on plain hybrid here.
+- The questions were written by an AI that had read the chunks, so they are lexically close to the evidence (which favours BM25), and the corpus is tiny. Treat these as a sanity check, not evidence that any stage helps in general.

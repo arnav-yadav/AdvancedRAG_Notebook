@@ -83,7 +83,8 @@ Return STRICT JSON: { "verdicts": [ { "index": 0, "relevant": true|false } ] } â
       relevant,
       enoughEvidence: relevant.length >= minRelevant,
     };
-  } catch {
+  } catch (err) {
+    console.warn("[judge] grading failed, keeping all chunks (fail-open):", String(err).slice(0, 160));
     // If grading fails, don't block the answer â€” treat all as relevant.
     const graded = chunks.map((c) => ({ ...c, relevant: true }));
     return { graded, relevant: graded, enoughEvidence: true };

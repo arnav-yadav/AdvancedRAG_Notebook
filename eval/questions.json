@@ -1,0 +1,254 @@
+{
+  "_note": "AUTHORED BY AN AI (Claude) and NOT yet human-reviewed. Gold chunks are derived programmatically by run_eval.ts: a chunk is gold iff its whitespace-stripped, lowercased text contains the whitespace-stripped, lowercased `evidence` string. Reviewer: please check each question/evidence pair.",
+  "document": "data/attention/attention.pdf (arXiv:1706.03762v7, 'Attention Is All You Need')",
+  "answerable": [
+    {
+      "id": "A01",
+      "question": "How many identical layers make up the encoder stack?",
+      "evidence": "The encoder is composed of a stack ofN= 6identical layers",
+      "goldChunks": [
+        9
+      ]
+    },
+    {
+      "id": "A02",
+      "question": "What output dimension do all sub-layers and embedding layers produce in the model?",
+      "evidence": "produce outputs of dimensiond model = 512",
+      "goldChunks": [
+        10
+      ]
+    },
+    {
+      "id": "A03",
+      "question": "How many parallel attention heads does the Transformer use, and what is the per-head key/value dimension?",
+      "evidence": "we employh= 8parallel attention layers, or heads",
+      "goldChunks": [
+        15
+      ]
+    },
+    {
+      "id": "A04",
+      "question": "Why are the dot products divided by the square root of d_k?",
+      "evidence": "pushing the softmax function into regions where it has extremely small gradients",
+      "goldChunks": [
+        13,
+        14
+      ]
+    },
+    {
+      "id": "A05",
+      "question": "What is the dimensionality of the inner layer of the position-wise feed-forward network?",
+      "evidence": "inner-layer has dimensionality d ff = 2048",
+      "goldChunks": [
+        18
+      ]
+    },
+    {
+      "id": "A06",
+      "question": "Which optimizer was used for training and with what beta values?",
+      "evidence": "We used the Adam optimizer [20] withβ",
+      "goldChunks": [
+        27
+      ]
+    },
+    {
+      "id": "A07",
+      "question": "How many warmup steps does the learning rate schedule use?",
+      "evidence": "warmup_steps= 4000",
+      "goldChunks": [
+        27,
+        28
+      ]
+    },
+    {
+      "id": "A08",
+      "question": "What hardware were the models trained on?",
+      "evidence": "We trained our models on one machine with 8 NVIDIA P100 GPUs",
+      "goldChunks": [
+        26,
+        27
+      ]
+    },
+    {
+      "id": "A09",
+      "question": "For how many steps and how long were the base models trained?",
+      "evidence": "trained the base models for a total of 100,000 steps or 12 hours",
+      "goldChunks": [
+        27
+      ]
+    },
+    {
+      "id": "A10",
+      "question": "What dropout rate is used for the base model?",
+      "evidence": "For the base model, we use a rate of P drop = 0.1",
+      "goldChunks": [
+        29
+      ]
+    },
+    {
+      "id": "A11",
+      "question": "What value of label smoothing was used during training?",
+      "evidence": "we employed label smoothing of value",
+      "goldChunks": [
+        29
+      ]
+    },
+    {
+      "id": "A12",
+      "question": "What BLEU score does the model reach on WMT 2014 English-to-German translation?",
+      "evidence": "Our model achieves 28.4 BLEU on the WMT 2014 English-to-German",
+      "goldChunks": [
+        1
+      ]
+    },
+    {
+      "id": "A13",
+      "question": "What BLEU score does the big model get on English-to-French?",
+      "evidence": "our big model achieves a BLEU score of41.0",
+      "goldChunks": [
+        30
+      ]
+    },
+    {
+      "id": "A14",
+      "question": "How long did the best English-to-French model train and on how many GPUs?",
+      "evidence": "after training for 3.5 days on eight GPUs",
+      "goldChunks": [
+        1
+      ]
+    },
+    {
+      "id": "A15",
+      "question": "How does the model encode the position of tokens in a sequence?",
+      "evidence": "we use sine and cosine functions of different frequencies",
+      "goldChunks": [
+        20
+      ]
+    },
+    {
+      "id": "A16",
+      "question": "How did learned positional embeddings compare with the sinusoidal version?",
+      "evidence": "found that the two versions produced nearly identical results",
+      "goldChunks": [
+        21
+      ]
+    },
+    {
+      "id": "A17",
+      "question": "What beam size and length penalty were used at inference for translation?",
+      "evidence": "beam search with a beam size of4and length penaltyα= 0.6",
+      "goldChunks": [
+        31
+      ]
+    },
+    {
+      "id": "A18",
+      "question": "How many checkpoints were averaged for the base models?",
+      "evidence": "averaging the last 5 checkpoints",
+      "goldChunks": [
+        30,
+        31
+      ]
+    },
+    {
+      "id": "A19",
+      "question": "What three criteria motivate the use of self-attention over recurrent and convolutional layers?",
+      "evidence": "we consider three desiderata",
+      "goldChunks": [
+        22
+      ]
+    },
+    {
+      "id": "A20",
+      "question": "How many sequential operations does a recurrent layer need compared with self-attention?",
+      "evidence": "a recurrent layer requiresO(n)sequential operations",
+      "goldChunks": [
+        23
+      ]
+    },
+    {
+      "id": "A21",
+      "question": "What F1 did the 4-layer Transformer achieve on WSJ section 23 in the semi-supervised setting?",
+      "evidence": "Transformer (4 layers)semi-supervised92.7",
+      "goldChunks": [
+        36,
+        37
+      ]
+    },
+    {
+      "id": "A22",
+      "question": "How many training sentences are in the WSJ portion used for constituency parsing?",
+      "evidence": "Wall Street Journal (WSJ) portion of the Penn Treebank [25], about 40K training sentences",
+      "goldChunks": [
+        35
+      ]
+    },
+    {
+      "id": "A23",
+      "question": "How large is the shared vocabulary for the English-German data?",
+      "evidence": "shared source-target vocabulary of about 37000 tokens",
+      "goldChunks": [
+        26
+      ]
+    },
+    {
+      "id": "A24",
+      "question": "How much worse is single-head attention than the best setting in the ablations?",
+      "evidence": "single-head attention is 0.9 BLEU worse than the best setting",
+      "goldChunks": [
+        33,
+        34
+      ]
+    },
+    {
+      "id": "A25",
+      "question": "What advantage does multi-head attention give over a single attention head?",
+      "evidence": "allows the model to jointly attend to information from different representation subspaces",
+      "goldChunks": [
+        15
+      ]
+    }
+  ],
+  "unanswerable": [
+    {
+      "id": "U01",
+      "question": "How many parameters does GPT-3 have?"
+    },
+    {
+      "id": "U02",
+      "question": "What accuracy does the Transformer achieve on ImageNet image classification?"
+    },
+    {
+      "id": "U03",
+      "question": "How are rotary position embeddings (RoPE) applied in the attention layers?"
+    },
+    {
+      "id": "U04",
+      "question": "What learning rate was used when fine-tuning on the SQuAD question answering benchmark?"
+    },
+    {
+      "id": "U05",
+      "question": "What word error rate does the model reach on LibriSpeech speech recognition?"
+    },
+    {
+      "id": "U06",
+      "question": "How much carbon was emitted during the training of the big model?"
+    },
+    {
+      "id": "U07",
+      "question": "Did human raters evaluate the fluency of the translations, and what scores did they give?"
+    },
+    {
+      "id": "U08",
+      "question": "What is the masked language modeling objective used for pretraining?"
+    },
+    {
+      "id": "U09",
+      "question": "What open-source license is the tensor2tensor library released under?"
+    },
+    {
+      "id": "U10",
+      "question": "What is the peak GPU memory in gigabytes used by the base model during training?"
+    }
+  ]
+}

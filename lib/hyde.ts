@@ -36,7 +36,8 @@ Passage:`;
       })
     ).trim();
     return text || question;
-  } catch {
+  } catch (err) {
+    console.warn("[hyde] failed, using the raw question:", String(err).slice(0, 160));
     return question; // degrade to the raw question if generation fails
   }
 }
